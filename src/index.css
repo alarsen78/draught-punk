@@ -1,0 +1,63 @@
+html, body, #root {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+}
+
+canvas.beer-demo {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.stage {
+  position: relative;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* Music button: big and pulsing until the music is on, then small and faded. */
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 6vh;
+  transform: translateX(-50%);
+  padding: 0.6em 1.4em;
+  font: bold clamp(18px, 3.4vw, 44px) "Courier New", monospace;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+  color: #ff3cc7;
+  text-shadow: 0 0 10px #ff3cc7, 3px 3px 0 #2a0040;
+  background: rgba(10, 0, 25, 0.88);
+  border: 4px solid #33f0ff;
+  box-shadow: 0 0 18px #33f0ff, inset 0 0 12px rgba(51, 240, 255, 0.5);
+  pointer-events: none;
+  user-select: none;
+  animation: throb 0.9s ease-in-out infinite;
+  transition: font-size 0.4s, padding 0.4s, bottom 0.4s, border-width 0.4s, opacity 0.6s;
+}
+
+.hint.playing {
+  bottom: 3vh;
+  padding: 0.4em 0.9em;
+  font-size: clamp(12px, 1.6vw, 20px);
+  text-shadow: 0 0 6px #ff3cc7, 2px 2px 0 #2a0040;
+  border-width: 2px;
+  box-shadow: 0 0 10px #33f0ff;
+  animation: none;
+  opacity: 0.25;
+}
+
+@keyframes throb {
+  0%, 100% {
+    transform: translateX(-50%) scale(1);
+    box-shadow: 0 0 12px #33f0ff, inset 0 0 8px rgba(51, 240, 255, 0.4);
+  }
+  50% {
+    transform: translateX(-50%) scale(1.06);
+    box-shadow: 0 0 32px #33f0ff, 0 0 60px rgba(255, 60, 199, 0.6), inset 0 0 16px rgba(51, 240, 255, 0.7);
+  }
+}
